@@ -41,42 +41,41 @@ export default function DashboardPage() {
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="space-y-4 sm:space-y-6 w-full"
+      className="space-y-4 sm:space-y-6 w-full max-w-full overflow-x-hidden px-3 sm:px-0"
     >
       {/* Welcome Banner */}
       <motion.div
         variants={itemVariants}
         className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 p-5 sm:p-8 shadow-xl"
       >
-        {/* Decorative circles */}
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute -top-12 -right-12 w-40 h-40 border-2 border-white/10 rounded-full"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-          className="absolute -bottom-8 right-24 w-24 h-24 border-2 border-white/10 rounded-full"
-        />
+        {/* Decorative circles - hide on mobile for better performance */}
+        <div className="hidden sm:block">
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            className="absolute -top-12 -right-12 w-40 h-40 border-2 border-white/10 rounded-full"
+          />
+          <motion.div
+            animate={{ rotate: -360 }}
+            transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+            className="absolute -bottom-8 right-24 w-24 h-24 border-2 border-white/10 rounded-full"
+          />
+        </div>
         <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
 
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-xl sm:text-2xl">👋</span>
-            {/* FIXED: Changed to text-white for visibility */}
             <p className="text-white text-sm sm:text-base font-semibold">
               {greeting}
             </p>
           </div>
 
-          {/* FIXED: Changed to text-white for visibility */}
-          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight break-words">
             {currentUser.name.split(" ")[0]}
           </h2>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
-            {/* FIXED: Changed to text-white/90 for visibility */}
             <span className="text-white/90 text-sm">{currentUser.class}</span>
             <span className="hidden sm:inline text-white/60">·</span>
             <span className="text-white/90 text-sm font-mono">
@@ -85,11 +84,11 @@ export default function DashboardPage() {
           </div>
 
           <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-sm font-bold text-white">
+            <span className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold text-white">
               📅 Term exams start Monday
             </span>
             {overdue > 0 && (
-              <span className="inline-flex items-center gap-2 bg-red-400/40 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-sm font-bold text-white">
+              <span className="inline-flex items-center gap-2 bg-red-400/40 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold text-white">
                 ⚠️ {overdue} overdue
               </span>
             )}
@@ -97,8 +96,8 @@ export default function DashboardPage() {
         </div>
       </motion.div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+      {/* Stats Grid - responsive grid */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
         <StatCard
           title="Average Score"
           value={`${avg}%`}
@@ -143,8 +142,8 @@ export default function DashboardPage() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.1 }}
               >
-                <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
+                <div className="flex justify-between items-center mb-2 flex-wrap gap-1">
+                  <span className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 break-words max-w-[60%]">
                     {r.subject}
                   </span>
                   <div className="flex items-center gap-1.5 sm:gap-2">
@@ -195,25 +194,25 @@ export default function DashboardPage() {
                       ? "🎉"
                       : "📌"}
                 </span>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
+                    <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 break-words">
                       {a.title}
                     </p>
                     {a.type === "urgent" && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-red-500 text-white font-bold">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-red-500 text-white font-bold whitespace-nowrap">
                         URGENT
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
+                  <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 break-words">
                     {a.body}
                   </p>
-                  <div className="flex items-center gap-2 mt-1.5 sm:mt-2">
+                  <div className="flex items-center gap-2 mt-1.5 sm:mt-2 flex-wrap">
                     <span className="text-xs text-slate-500 dark:text-slate-500">
                       {a.date}
                     </span>
-                    <span className="text-slate-300 dark:text-slate-600">
+                    <span className="text-slate-300 dark:text-slate-600 hidden sm:inline">
                       ·
                     </span>
                     <span className="text-xs text-slate-500 dark:text-slate-500">
@@ -227,11 +226,59 @@ export default function DashboardPage() {
         </SectionCard>
       </div>
 
-      {/* Recent Results */}
+      {/* Recent Results - Improved mobile table */}
       <SectionCard title="📋 Recent Results">
         <div className="overflow-x-auto -mx-4 sm:-mx-6">
           <div className="inline-block min-w-full align-middle px-4 sm:px-6">
-            <table className="min-w-full text-sm">
+            {/* Mobile card view for results */}
+            <div className="block sm:hidden space-y-3">
+              {results.map((r) => (
+                <div
+                  key={r.subject}
+                  className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 space-y-2"
+                >
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <h4 className="font-bold text-slate-800 dark:text-slate-200">
+                        {r.subject}
+                      </h4>
+                      <p className="text-xs text-slate-500 mt-1">
+                        Term: {r.term}
+                      </p>
+                    </div>
+                    <GradeBadge grade={r.grade} />
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <div className="flex-1 mr-3">
+                      <div className="h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div
+                          className={`h-full ${getScoreBarColor(r.score)} rounded-full`}
+                          style={{ width: `${(r.score / r.maxScore) * 100}%` }}
+                        />
+                      </div>
+                    </div>
+                    <span className="font-black text-slate-800 dark:text-white">
+                      {r.score}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center pt-1">
+                    <span className="text-xs text-slate-600">Status:</span>
+                    {r.score >= 70 ? (
+                      <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/30 px-2 py-1 rounded-lg">
+                        Passed
+                      </span>
+                    ) : (
+                      <span className="text-[10px] font-bold text-red-700 dark:text-red-400 bg-red-100 dark:bg-red-950/30 px-2 py-1 rounded-lg">
+                        Needs Work
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop table view */}
+            <table className="min-w-full text-sm hidden sm:table">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-700">
                   {["Subject", "Score", "Grade", "Term", "Status"].map((h) => (
@@ -260,9 +307,7 @@ export default function DashboardPage() {
                       <div className="flex items-center gap-2 sm:gap-3">
                         <div className="w-12 sm:w-16 h-1.5 sm:h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                           <div
-                            className={`h-full ${getScoreBarColor(
-                              r.score,
-                            )} rounded-full`}
+                            className={`h-full ${getScoreBarColor(r.score)} rounded-full`}
                             style={{
                               width: `${(r.score / r.maxScore) * 100}%`,
                             }}
