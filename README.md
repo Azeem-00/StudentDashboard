@@ -28,9 +28,9 @@ https://studentdashboard2026.netlify.app/
 
 This project was built to practice modern frontend development and dashboard UI design.
 
-## Author
+## Created By
 
-Abdul Azeem
+AbdulGaniyu AbdulAzeem
 
 GitHub:
 https://github.com/Azeem-00
